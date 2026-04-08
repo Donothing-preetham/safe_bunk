@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Home</title>
+     <link rel="stylesheet" href="style.css">
+     <link rel="icon" type="image/png" href="logo.png"/>
+</head>
+<body>
+  
+   <div id="cal">
+      <div id="count">
+  <a href="Attended.html"> <button>Help.!</button></a>
+
+   <button onclick="openCollegeTabs()" >Attendance</button>
+
+   <a href="share.html"><button>Share</button></a>
+   
+   </div>
+   <form onsubmit="event.preventDefault(); add();">
+  
+  <input id="1" type="number" placeholder="Classes Attended So Far" required min="0">
+  <input id="2" type="number" placeholder="Classes Missed So Far" required min="0">
+ 
+  <input id="boonk" type="number" disabled placeholder="Planned Bunks (+/-)">
+   <p>Use the + and - buttons to adjust the number of classes you plan to skip</p>
+  <div id="count">
+    <button id="increment" type="button" onclick="incre()">+</button>
+    <button id="decrement" type="button" onclick="decre()">-</button>
+  </div>
+
+  <button type="submit">Calculate Attendance</button>
+</form>
+
+     <center><h1 id="output"></h1></center>
+     
+     </div>
+     
+
+
+</body>
+
+<script>
+     var present=document.getElementById("1");
+     var absent=document.getElementById("2");
+     var bonk=document.getElementById("boonk");
+     var out=document.getElementById("output");
+     var summary=document.getElementById("title");
+
+     var count=-1;
+
+     function incre(){
+             count=count+1;
+             bonk.value=count;
+     }
+
+      function decre(){
+            if(count>0){
+             count=count-1;
+             bonk.value=count;}
+     }
+
+     function openCollegeTabs() {
+     
+    window.open("https://student.bmsit.ac.in/parents/index.php", "_blank");
+    }
+
+//     function openshare(){
+//      windowopen("share.html");
+//     }
+
+     function add(){
+          var A=Number(present.value)+Number(absent.value)+Number(bonk.value);
+          var final=Math.round(Number(present.value)/A*100);
+          out.textContent= final+".0%"; }
+     
+     // if(final<=50){
+     //      summary.textContent="  thikamukkondu class ge hog....!";
+     // }
+     // else if(final>50 && final<=60){
+     //      summary.textContent="not ok bro you have to go class.";
+     // } 
+     // else if(final>60 && final<=75){
+     //      summary.textContent="nah do you think its enough.";
+     // }
+     // else if(final>75 && final<=85){
+     //      summary.textContent="it's ok but your choose";
+     // }
+     // else if(final>85){
+     //      summary.textContent=" your choose bro ";
+     // }
+
+
+</script>
+</html>
